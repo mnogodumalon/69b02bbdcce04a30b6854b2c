@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "en": {
+      "Alle Anfragen sind kontaktiert.": "All inquiries have been contacted.",
+      "Alles erledigt — keine offenen Nachbearbeitungen.": "All done — no open follow-ups.",
+      "Bearbeitung starten": "Start processing",
+      "Fällig & überfällig": "Due & overdue",
+      "Heute": "Today",
+      "Heute stehen {0} an.": "{0} due today.",
+      "Kontaktiert": "Contacted",
+      "Neue Anfrage": "New inquiry",
+      "Neue Nachbearbeitung": "New follow-up",
+      "Nichts fällig — alles im Zeitplan.": "Nothing due — all on schedule.",
+      "Noch nicht kontaktiert": "Not yet contacted",
+      "Noch nicht kontaktiert: {0}.": "Not yet contacted: {0}.",
+      "Ohne Verantwortliche": "Unassigned",
+      "Weiter": "Next",
+      "Weiter: {0}": "Next: {0}",
+      "fällig war": "was due",
+      "{0} wartet schon länger auf Nachbearbeitung.": "{0} has been waiting for follow-up for some time.",
+      "{0} — als kontaktiert markiert": "{0} — marked as contacted",
+      "Überfällig": "Overdue",
+      "überfällig": "overdue"
+    }
+  },
+  "v": 1
+}

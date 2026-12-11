@@ -1,0 +1,14 @@
+{
+  "NachbearbeitungDialog.tsx": {
+    "kontaktanfrage_ref": "Welche Kontaktanfrage?",
+    "datum_nachbearbeitung": "Wann fand die Nachbearbeitung statt?",
+    "verantwortlich": "z. B. Anna Müller",
+    "bemerkungen": "Was wurde besprochen?"
+  },
+  "KontaktanfragenDialog.tsx": {
+    "name": "z. B. Anna Müller",
+    "email": "z. B. anna@beispiel.de",
+    "notizen": "Interne Hinweise zur Anfrage",
+    "konkretes_anliegen": "Worum geht es genau?"
+  }
+}
