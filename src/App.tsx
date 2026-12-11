@@ -22,6 +22,9 @@ const AppMap = lazy(() => import('@/pages/AppMap'));
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 // <custom:imports>
+const IntentNachbearbeitungPlanenPage = lazy(() => import('@/pages/intents/NachbearbeitungPlanenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentNachbearbeitungAbschliessenPage = lazy(() => import('@/pages/intents/NachbearbeitungAbschliessenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +121,8 @@ export default function App() {
                 {/* the list page only led to the admin page; old links land there */}
                 <Route path="oeffentliche-seiten" element={<Navigate to="/verwaltung/oeffentliche-seiten" replace />} />
                 {/* <custom:routes> */}
+                <Route path="intents/nachbearbeitung-planen" element={<Suspense fallback={<DashboardSkeleton />}><IntentNachbearbeitungPlanenPage /></Suspense>} />
+                <Route path="intents/nachbearbeitung-abschliessen" element={<Suspense fallback={<DashboardSkeleton />}><IntentNachbearbeitungAbschliessenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
