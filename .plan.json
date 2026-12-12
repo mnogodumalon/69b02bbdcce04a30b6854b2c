@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Kontaktmanagement",
+    "outside_users": [],
+    "roles": [],
+    "main_tasks": [],
+    "platform_roles": [],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "kontaktanfrage-eintragen",
+      "purpose": "Interessierte tragen ihren Namen, ihre E-Mail-Adresse und ihr Anliegen ein. Die Anfrage landet direkt im Kontaktmanagement.",
+      "designed": true,
+      "view": true,
+      "publish": false,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "kontaktanfragen",
+          "fields": {
+            "name": "user",
+            "email": "user",
+            "notizen": "user",
+            "konkretes_anliegen": "user"
+          },
+          "fixed": {
+            "kontaktiert": false
+          },
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "kontaktanfragen",
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "notizen",
+            "required": false
+          },
+          {
+            "key": "konkretes_anliegen",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `kontaktanfrage-eintragen` — you draw its view\nInteressierte tragen ihren Namen, ihre E-Mail-Adresse und ihr Anliegen ein. Die Anfrage landet direkt im Kontaktmanagement.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Erstelle eine Seite auf der sich Menschen eintragen können.\n\n## Your hook — everything the page DOES is in it\n`import { useKontaktanfrageEintragenPage } from '@/lib/journey/pages/KontaktanfrageEintragen';` then `const page = useKontaktanfrageEintragenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/KontaktanfrageEintragenView.tsx` with `export default function KontaktanfrageEintragenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`KontaktanfrageEintragenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading` and `page.lead` are the page's title and description: the OWNER changes them in the page settings without a build, so they are binding — draw them from the hook as they come, never a typed text in their place (a planned lead below is shown only where `page.lead` is empty); `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `kontaktanfragen`, through `page.entry`\n- `name` „Name“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail-Adresse“ (required): `<Bound form={page.entry.form} name=… />`\n- `notizen` „Notizen“: `<Bound form={page.entry.form} name=… />`\n- `konkretes_anliegen` „Konkretes Anliegen“: `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## One card — the fields, the send, the thanks\n- This entry is short (one step, no „Prüfen“ in the plan): draw ONE card — the question, the fields, one send button calling `page.entry.send()`. No wizard, no step headings, no review screen (`page.entry.wizard` exists for older views; ignore it here).\n- `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — a proposal\n- The plan proposed these texts for this page. Take each one as it stands (translate nothing, add no second sentence that says the same) — unless it promises something this page does not have (a map to tap that is not drawn, steps the page does not have, a search or filter the hook does not offer, a result it does not show). Then write a short sentence that says what the page really does; never keep a promise the hook does not keep:\n- the lead under the heading: „Trag dich kurz ein, dann melden wir uns bei dir.“\n- the sentence above the form: „Wie können wir dich erreichen?“\n- the send button: „Eintragen“\n- the thanks after the send: „Danke, du bist eingetragen.“\n- the button for another entry: „Weiteren Kontakt eintragen“\n- label of `name`: „Dein Name“\n- label of `email`: „Deine E-Mail-Adresse“\n- label of `konkretes_anliegen`: „Dein Anliegen“\n- label of `notizen`: „Weitere Hinweise“\n- placeholder of `name`: „Vor- und Nachname“\n- placeholder of `email`: „name@beispiel.de“\n- placeholder of `konkretes_anliegen`: „Worum geht es?“\n- placeholder of `notizen`: „Noch etwas, das wir wissen sollten?“\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/KontaktanfrageEintragenView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "neue-kontaktanfrage-mail",
+      "purpose": "Sendet dem App-Inhaber automatisch eine E-Mail mit Name, E-Mail-Adresse, Anliegen, Notizen und Kontaktstatus, sobald eine neue Kontaktanfrage angelegt wird."
+    }
+  ],
+  "covered_by_platform": [],
+  "ownership": {},
+  "dashboard": {
+    "focus": [],
+    "hints": [],
+    "views": [],
+    "writes": null,
+    "wishes": []
+  }
+}

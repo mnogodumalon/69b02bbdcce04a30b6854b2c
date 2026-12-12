@@ -59,5 +59,5 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ✚ EnrichedNachbearbeitung adds ONLY kontaktanfrage_refName — via enrichNachbearbeitung(nachbearbeitung, { kontaktanfragenMap }), all maps required
   → kontaktanfrage_ref links to app_id 69b02bad11bb2cfdeef7b830
 - Kontaktanfragen (kontaktanfragen): name!^[string/text], email!^[string/email] "E-Mail-Adresse", notizen[string/textarea], kontaktiert[bool], konkretes_anliegen[string/textarea]
-  ≡ 11 records at build time
+  ≡ 12 records at build time
   ⚙ getKontaktanfragen() · getKontaktanfragenEntry(id) · createKontaktanfragenEntry(fields) · updateKontaktanfragenEntry(id, fields) · deleteKontaktanfragenEntry(id) · queryKontaktanfragen({ filter, orderby, limit, offset, fields }) · countKontaktanfragen(filter?)

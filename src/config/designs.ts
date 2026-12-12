@@ -71,7 +71,41 @@ export interface EntryDesign {
 }
 
 /** slug → the design of an ENTRY page. Empty when the plan has no such page. */
-export const ENTRY_DESIGNS: Record<string, EntryDesign> = {};
+export const ENTRY_DESIGNS: Record<string, EntryDesign> = {
+  "kontaktanfrage-eintragen": {
+    "head": "plain",
+    "eyebrow": "",
+    "lead": "Trag dich kurz ein, dann melden wir uns bei dir.",
+    "facts": [],
+    "subject": "card",
+    "question": "Wie können wir dich erreichen?",
+    "fields": [
+      "name",
+      "email",
+      "konkretes_anliegen",
+      "notizen"
+    ],
+    "labels": {
+      "name": "Dein Name",
+      "email": "Deine E-Mail-Adresse",
+      "konkretes_anliegen": "Dein Anliegen",
+      "notizen": "Weitere Hinweise"
+    },
+    "placeholders": {
+      "name": "Vor- und Nachname",
+      "email": "name@beispiel.de",
+      "konkretes_anliegen": "Worum geht es?",
+      "notizen": "Noch etwas, das wir wissen sollten?"
+    },
+    "send": "Eintragen",
+    "thanks": "Danke, du bist eingetragen.",
+    "another": "Weiteren Kontakt eintragen",
+    "code": "hide",
+    "entries": "hidden",
+    "steps": [],
+    "review": false
+  }
+};
 
 /** How a page visitors only READ looks (shape `list`: a directory, a map, the dates). Decided by the plan's
  *  design call, held against the page's columns before the code (`page_hooks.list_design`). */
@@ -156,7 +190,15 @@ export interface PageSection {
 }
 
 /** slug → the page's sections, in drawing order. Empty when no page is designed. */
-export const PAGE_SECTIONS: Record<string, PageSection[]> = {};
+export const PAGE_SECTIONS: Record<string, PageSection[]> = {
+  "kontaktanfrage-eintragen": [
+    {
+      "type": "fields",
+      "source": "kontaktanfragen",
+      "role": "main"
+    }
+  ]
+};
 
 /** slug → the page's blocks, in drawing order. */
 const MAIN_BLOCKS: Record<string, DesignBlock[]> = {

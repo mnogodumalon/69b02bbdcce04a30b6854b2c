@@ -1,4 +1,30 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "kontaktanfrage-eintragen",
+      "component": "designed/KontaktanfrageEintragen",
+      "title": "Kontaktanfrage eintragen",
+      "endpoints": [
+        {
+          "entity": "kontaktanfragen",
+          "op": "create",
+          "fields": [
+            "name",
+            "email",
+            "notizen",
+            "konkretes_anliegen"
+          ],
+          "preset_fields": {
+            "kontaktiert": false
+          },
+          "typed": [
+            "email",
+            "notizen",
+            "konkretes_anliegen"
+          ]
+        }
+      ]
+    }
+  ]
 }

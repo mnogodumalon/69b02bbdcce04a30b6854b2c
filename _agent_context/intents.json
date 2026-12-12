@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/nachbearbeitung-planen",
+      "label": "Nachbearbeitung planen",
+      "description": "Zu einer Kontaktanfrage eine Nachbearbeitung anlegen",
+      "file": "src/pages/intents/NachbearbeitungPlanenPage.tsx",
+      "summary": "/**\n * Nachbearbeitung planen — 3-Schritt-Wizard.\n * Steps: 1) Kontaktanfrage wählen → 2) Details der Nachbearbeitung → 3) Prüfen & anlegen (optional Anfrage als kontaktiert markieren).\n * Reads: kontaktanfragen (useRecordSearch). Writes: nachbearbeitung (create), kontaktanfragen (update kontaktiert, optional).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "Checkbox",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/nachbearbeitung-abschliessen",
+      "label": "Nachbearbeitung abschließen",
+      "description": "Offene Nachbearbeitung abschließen und Ergebnis festhalten",
+      "file": "src/pages/intents/NachbearbeitungAbschliessenPage.tsx",
+      "summary": "/**\n * Nachbearbeitung abschließen — 3-Schritt-Wizard.\n * Steps: 1) Offene Nachbearbeitung wählen → 2) Ergebnis notieren → 3) Prüfen & abschließen.\n * Reads: nachbearbeitung (nur offen / in Bearbeitung), kontaktanfragen (Name über ctx.ref).\n * Writes: nachbearbeitung (Status abgeschlossen, Bemerkungen, Verantwortlich), kontaktanfragen (kontaktiert = true, optional).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "Checkbox",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}
