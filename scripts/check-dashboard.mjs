@@ -495,7 +495,7 @@ if (gridIdx >= 0) {
 // already routed (a page job's flow the plan file here does not know yet).
 // No plan: nothing is known at this point, nothing is judged.
 {
-  const PLAN_FLOWS = null;
+  const PLAN_FLOWS = [];
   if (PLAN_FLOWS !== null) {
     const known = new Set(PLAN_FLOWS);
     for (const f of ['src/App.tsx', 'src/config/intents.ts']) {
@@ -813,7 +813,7 @@ if (gridIdx >= 0) {
   // 27c. 26.11.2026: the plan's public pages have BOUND components (widgets/JoinQr) — a hand-named
   // entity or slug is how a QR asked for a page that has no link to that entity. A warning: an
   // overview written before the bound components must not block its next change.
-  const JOIN_PAGES = [];
+  const JOIN_PAGES = [{"component": "KontaktanfrageEintragenQr", "hook": "useKontaktanfrageEintragenLink", "slug": "kontaktanfrage-eintragen", "entity": null}, {"component": "EintragenQr", "hook": "useEintragenLink", "slug": "eintragen", "entity": null}];
   if (JOIN_PAGES.length) {
     const byHand = [];
     for (const file of files) {

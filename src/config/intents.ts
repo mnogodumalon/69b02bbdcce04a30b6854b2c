@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/nachbearbeitung-planen', label: { de: 'Nachbearbeitung planen', en: 'Plan follow-up' }, icon: IconCalendarPlus, description: 'Zu einer Kontaktanfrage eine Nachbearbeitung anlegen' },
-  { path: '/intents/nachbearbeitung-abschliessen', label: { de: 'Nachbearbeitung abschließen', en: 'Close follow-up' }, icon: IconCircleCheck, description: 'Offene Nachbearbeitung abschließen und Ergebnis festhalten' },
+  { path: '/intents/nachbearbeitung-planen', label: { de: 'Nachbearbeitung planen', en: 'Plan follow-up' }, icon: IconCalendarPlus, description: { de: 'Zu einer Kontaktanfrage eine Nachbearbeitung anlegen', en: 'Create a follow-up for a contact inquiry' } },
+  { path: '/intents/nachbearbeitung-abschliessen', label: { de: 'Nachbearbeitung abschließen', en: 'Close follow-up' }, icon: IconCircleCheck, description: { de: 'Offene Nachbearbeitung abschließen und Ergebnis festhalten', en: 'Complete open follow-up and record result' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-11T15:17:04+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

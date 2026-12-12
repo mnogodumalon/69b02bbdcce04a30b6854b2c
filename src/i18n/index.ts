@@ -1847,8 +1847,8 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "app_id": "69bb41d9c419152324811e48",
         "fields": {
           "kontaktanfrage_ref": "Select contact request",
-          "datum_nachbearbeitung": "Date and time of follow-up",
-          "art_nachbearbeitung": "Type of follow-up",
+          "datum_nachbearbeitung": "Follow-up date and time",
+          "art_nachbearbeitung": "Follow-up type",
           "status_nachbearbeitung": "Status",
           "verantwortlich": "Responsible person",
           "bemerkungen": "Remarks"

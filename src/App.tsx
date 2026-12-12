@@ -22,8 +22,8 @@ const AppMap = lazy(() => import('@/pages/AppMap'));
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 // <custom:imports>
-const IntentNachbearbeitungPlanenPage = lazy(() => import('@/pages/intents/NachbearbeitungPlanenPage'));
 import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentNachbearbeitungPlanenPage = lazy(() => import('@/pages/intents/NachbearbeitungPlanenPage'));
 const IntentNachbearbeitungAbschliessenPage = lazy(() => import('@/pages/intents/NachbearbeitungAbschliessenPage'));
 // </custom:imports>
 

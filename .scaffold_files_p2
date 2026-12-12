@@ -22,9 +22,9 @@ import { t } from '@/i18n';
 export type DashboardEntity = 'nachbearbeitung' | 'kontaktanfragen';
 
 /** Silent re-read interval from the plan (generated): visitors or tools add records. */
-const LIVE_MS = 0;
+const LIVE_MS = 15000;
 /** The lists a tick re-reads — ONE request each; the rest waits for an event or the tab's return. */
-const LIVE_ENTITIES: string[] = [];
+const LIVE_ENTITIES: string[] = ["kontaktanfragen"];
 /** Marks a list the tick skipped: its rows and its forbidden state stay as they are. */
 const SKIP = Symbol('skip');
 
@@ -850,28 +850,4 @@ export const extractFromPhoto = <T = Record<string, unknown>>(
   intent?: string
 ) => extractFromInput<T>(schemaDescription, { dataUri, photoContext, intent });
 
-```
-
-## src/config/ai-features.ts
-```
-/**
- * AI feature toggles per entity.
- * Set to true to show "Foto scannen" button in the create/edit dialog.
- * The agent can change these values — all other AI files are pre-generated.
- */
-
-export const AI_PHOTO_SCAN: Record<string, boolean> = {
-  Nachbearbeitung: true,
-  Kontaktanfragen: true,
-};
-
-/**
- * Extract GPS coordinates from photo EXIF metadata and use them
- * to provide location context (reverse geocoding) to the AI extraction
- * and to auto-populate geo fields.
- */
-export const AI_PHOTO_LOCATION: Record<string, boolean> = {
-  Nachbearbeitung: true,
-  Kontaktanfragen: true,
-};
 ```

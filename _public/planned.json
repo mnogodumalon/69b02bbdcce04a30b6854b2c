@@ -25,6 +25,26 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "eintragen",
+      "component": "Eintragen",
+      "title": "Eintragen",
+      "endpoints": [
+        {
+          "entity": "kontaktanfragen",
+          "op": "create",
+          "fields": [
+            "name",
+            "email",
+            "konkretes_anliegen"
+          ],
+          "typed": [
+            "email",
+            "konkretes_anliegen"
+          ]
+        }
+      ]
     }
   ]
 }

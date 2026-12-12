@@ -358,7 +358,7 @@ export function NachbearbeitungDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="kontaktanfrage_ref">{labelFor('kontaktanfrage_ref')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="kontaktanfrage_ref"
-          placeholder="Welche Kontaktanfrage?"
+          placeholder=""
           items={kontaktanfragenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('kontaktanfragen', r.fields as Record<string, unknown>) || r.record_id,
@@ -378,7 +378,7 @@ export function NachbearbeitungDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="datum_nachbearbeitung">{labelFor('datum_nachbearbeitung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="datum_nachbearbeitung"
-          placeholder="Wann fand die Nachbearbeitung statt?"
+          placeholder=""
           mode="datetime"
           value={fields.datum_nachbearbeitung ?? null}
           onChange={v => setFields(f => ({ ...f, datum_nachbearbeitung: v ?? undefined }))}
@@ -505,7 +505,7 @@ export function NachbearbeitungDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="verantwortlich">{labelFor('verantwortlich')}</Label>
         <Input
           id="verantwortlich"
-          placeholder="z. B. Anna Müller"
+          placeholder=""
           value={fields.verantwortlich ?? ''}
           onChange={e => setFields(f => ({ ...f, verantwortlich: e.target.value }))}
         />
@@ -516,7 +516,7 @@ export function NachbearbeitungDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Was wurde besprochen?"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}

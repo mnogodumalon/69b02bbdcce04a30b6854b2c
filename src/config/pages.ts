@@ -49,5 +49,44 @@ export const PAGES: Record<string, PageSpec> = {
     "extras": [],
     "reads": {},
     "choices": []
+  },
+  "eintragen": {
+    "slug": "eintragen",
+    "shape": "entry",
+    "frame": {
+      "link": null
+    },
+    "sources": [],
+    "creates": [
+      {
+        "role": "main",
+        "entity": "kontaktanfragen",
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "konkretes_anliegen",
+            "required": false
+          }
+        ],
+        "systemFields": [],
+        "deviceFields": [],
+        "keyField": null,
+        "linkRef": null,
+        "shownRef": null
+      }
+    ],
+    "selections": [],
+    "counters": [],
+    "previews": [],
+    "extras": [],
+    "reads": {},
+    "choices": []
   }
 };

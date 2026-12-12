@@ -298,7 +298,7 @@ export function KontaktanfragenDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="name">{labelFor('name')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="name"
-          placeholder="z. B. Anna Müller"
+          placeholder=""
           value={fields.name ?? ''}
           onChange={e => setFields(f => ({ ...f, name: e.target.value }))}
           required
@@ -315,7 +315,7 @@ export function KontaktanfragenDialog({ open, onClose, onSubmit, defaultValues, 
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna@beispiel.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
           required
@@ -330,7 +330,7 @@ export function KontaktanfragenDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="notizen">{labelFor('notizen')}</Label>
         <Textarea
           id="notizen"
-          placeholder="Interne Hinweise zur Anfrage"
+          placeholder=""
           value={fields.notizen ?? ''}
           onChange={e => setFields(f => ({ ...f, notizen: e.target.value }))}
           rows={3}
@@ -355,7 +355,7 @@ export function KontaktanfragenDialog({ open, onClose, onSubmit, defaultValues, 
         <Label htmlFor="konkretes_anliegen">{labelFor('konkretes_anliegen')}</Label>
         <Textarea
           id="konkretes_anliegen"
-          placeholder="Worum geht es genau?"
+          placeholder=""
           value={fields.konkretes_anliegen ?? ''}
           onChange={e => setFields(f => ({ ...f, konkretes_anliegen: e.target.value }))}
           rows={3}
